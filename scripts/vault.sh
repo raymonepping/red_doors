@@ -171,6 +171,14 @@ main_up() {
       -recovery-shares=1 -recovery-threshold=1 -format=json >"$MAIN_INIT.tmp"
     mv "$MAIN_INIT.tmp" "$MAIN_INIT"
     ok "main cluster initialised → .secrets/vault/cluster-init.json"
+    # Terraform state on the Mac describes the previous Vault. Resources without
+    # a read-back (the door-5 PKI chain) would stay "created" against this one.
+    if [ -d "$ROOT/.secrets/terraform" ]; then
+      local stale
+      stale="$ROOT/.secrets/terraform.stale-$(date -u +%Y%m%dT%H%M%SZ)"
+      mv "$ROOT/.secrets/terraform" "$stale"
+      warn "Terraform state of the previous Vault moved to .secrets/${stale##*/} — steps 5+ start clean"
+    fi
   fi
   MAIN_ROOT=$(jq -r '.root_token' "$MAIN_INIT")
 

@@ -145,13 +145,17 @@ untrust: ## Remove both CAs from the macOS keychain (sudo)
 trust-status: ## Show whether the keychain trusts both CAs
 	@./scripts/trust.sh status
 
-ui-test: ## Playwright journeys + axe gate against the live UI (real OIDC, real Vault)
+# Playwright runs on the Mac, so its packages must be installed here (the image builds in-cluster).
+ui/node_modules: ui/package-lock.json
+	@cd ui && npm ci --no-audit --no-fund && npx playwright install chromium && touch node_modules
+
+ui-test: ui/node_modules ## Playwright journeys + axe gate against the live UI (real OIDC, real Vault)
 	@cd ui && npx playwright test
 
-ui-test-failover: ## Playwright @failover: delete the active Vault pod, expect a new leader
+ui-test-failover: ui/node_modules ## Playwright @failover: delete the active Vault pod, expect a new leader
 	@cd ui && RD_ALL=1 RD_FAILOVER=1 npx playwright test --grep @failover
 
-ui-screens: ## Every screen at 1440×900 and 390×844 → docs/screenshots/ui/
+ui-screens: ui/node_modules ## Every screen at 1440×900 and 390×844 → docs/screenshots/ui/
 	@cd ui && RD_ALL=1 npx playwright test --grep @screens
 
 # ── Whole estate (prompt 08) ────────────────────────────────────────────────

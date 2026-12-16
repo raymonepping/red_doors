@@ -39,6 +39,16 @@ cmd_up() {
   psql_admin <"$ROOT/deploy/data/schema.sql"
   ok "schema: payroll ($(psql_admin -tAc 'SELECT count(*) FROM payroll') rows), merger_docs, schema api, role vault_admin"
 
+  # The marker lives on the Mac, so it outlives a recreated cluster (new CRC VM,
+  # lost PVC, fresh Vault). Re-seed when Postgres or Vault no longer holds the password.
+  if [ -e "$ROTATED" ] && {
+    [ "$(psql_admin -tAc "SELECT rolpassword IS NULL FROM pg_authid WHERE rolname = 'vault_admin'")" = t ] ||
+      ! vault read database/config/reddoors >/dev/null 2>&1
+  }; then
+    warn "vault_admin rotation marker is stale (cluster recreated) — re-seeding the initial password"
+    rm -f "$ROTATED"
+  fi
+
   local pw="" version=1
   if [ ! -e "$ROTATED" ]; then
     # First run (or recovery after the DB was recreated): a fresh initial

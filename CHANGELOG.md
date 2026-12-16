@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `make up` on a recreated cluster (new CRC VM, same `.secrets/`): a fresh main
+  Vault now moves the previous Terraform state aside, so the door-5 PKI chain
+  is issued again instead of staying "created" in stale state.
+- Step 10 re-seeds the `vault_admin` password when Postgres or Vault lost it,
+  instead of trusting the rotation marker on the Mac.
+- `make ui-test`, `ui-test-failover` and `ui-screens` install the UI packages
+  and Playwright's Chromium first (`npm ci` again only when the lockfile changes).
+
+### Changed
+
+- Runs on CRC 2.65 / OpenShift 5.0.0.
+
 ## [1.0.0] - 2026-10-07
 
 ### Added
