@@ -93,9 +93,24 @@ cmd_up() {
       crc setup
     fi
     log "starting CRC (first start ≈ 10 min; later starts ≈ 3–5 min)"
-    crc start -p "$PULL_SECRET"
+    # A post-start step can time out (exit 124) on a slow API server and fail
+    # the start while the cluster comes up anyway; refresh_kubeconfig proves it.
+    if ! crc start -p "$PULL_SECRET"; then
+      [ "$(crc_state)" = Running ] || die "crc start failed — see ~/.crc/crc.log"
+      warn "crc start reported an error but CRC is running — continuing"
+    fi
   fi
   refresh_kubeconfig
+  [ "$state" = Running ] || wait_operators
+}
+
+# crc start returns while operators are still rolling out (and still show
+# their pre-shutdown "Available"); the first helm --wait in step 4 then fails.
+wait_operators() {
+  log "waiting for the cluster operators to settle (≈ 2–6 min)"
+  oc adm wait-for-stable-cluster --minimum-stable-period=1m --timeout=15m >/dev/null ||
+    die "cluster operators not stable after 15 min — oc get clusteroperators"
+  ok "cluster operators stable"
 }
 
 cmd_down() {

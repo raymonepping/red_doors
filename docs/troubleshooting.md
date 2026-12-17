@@ -27,8 +27,10 @@ Cause: the builder service account's registry token went stale in the
 clock jump.
 Fix: delete the controller-managed secret; OpenShift recreates it at once:
 `oc -n rd-app delete secret $(oc -n rd-app get sa builder -o jsonpath='{.imagePullSecrets[0].name}')`,
-then rerun the build (`make api-up` / `make ui-up`). Pulls recover on their
-own within a minute.
+then rerun the build (`make api-up` / `make ui-up`). Pulls usually recover on
+their own within a minute. If a pod stays in `ImagePullBackOff` with
+`unable to retrieve auth token: … authentication required`, do the same for
+its namespace's `default` service account, then delete the pod.
 
 **`oc` says "Unauthorized" / wrong cluster after recreating the VM.**
 Cause: a recreated VM has a new CA; the old `.secrets/kube/config` no

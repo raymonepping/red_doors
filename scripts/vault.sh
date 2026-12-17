@@ -68,9 +68,10 @@ apply_license() {
 }
 
 helm_install() { # <release> <namespace>
-  helm upgrade --install "$1" "$CHART" --version "$CHART_VERSION" -n "$2" \
-    -f "$ROOT/deploy/$1/values.yaml" --wait --timeout 5m >/dev/null 2>&1 ||
-    die "helm upgrade $1 failed — run: helm -n $2 status $1"
+  local out
+  out=$(helm upgrade --install "$1" "$CHART" --version "$CHART_VERSION" -n "$2" \
+    -f "$ROOT/deploy/$1/values.yaml" --wait --timeout 5m 2>&1) ||
+    die "helm upgrade $1 failed: $(tail -3 <<<"$out") — run: helm -n $2 status $1"
   ok "helm release $1: revision $(helm -n "$2" history "$1" --max 1 -o json 2>/dev/null | jq -r '.[0].revision')"
 }
 

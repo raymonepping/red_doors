@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instead of trusting the rotation marker on the Mac.
 - `make ui-test`, `ui-test-failover` and `ui-screens` install the UI packages
   and Playwright's Chromium first (`npm ci` again only when the lockfile changes).
+- Step 1 after a stopped CRC: carries on when `crc start` times out on a
+  post-start step but the cluster is running, and waits for every cluster
+  operator before step 4's first `helm upgrade --wait`.
+- A failed `helm upgrade` prints helm's last lines instead of hiding them.
+- Troubleshooting: stale registry pull token after a sleep (`ImagePullBackOff`).
 
 ### Changed
 
