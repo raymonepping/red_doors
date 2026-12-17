@@ -45,7 +45,7 @@ cmd_up() {
     [ "$(psql_admin -tAc "SELECT rolpassword IS NULL FROM pg_authid WHERE rolname = 'vault_admin'")" = t ] ||
       ! vault read database/config/reddoors >/dev/null 2>&1
   }; then
-    warn "vault_admin rotation marker is stale (cluster recreated) — re-seeding the initial password"
+    warn "vault_admin rotation marker is stale (cluster recreated); re-seeding the initial password"
     rm -f "$ROTATED"
   fi
 

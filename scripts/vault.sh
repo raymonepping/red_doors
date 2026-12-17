@@ -71,7 +71,7 @@ helm_install() { # <release> <namespace>
   local out
   out=$(helm upgrade --install "$1" "$CHART" --version "$CHART_VERSION" -n "$2" \
     -f "$ROOT/deploy/$1/values.yaml" --wait --timeout 5m 2>&1) ||
-    die "helm upgrade $1 failed: $(tail -3 <<<"$out") — run: helm -n $2 status $1"
+    die "helm upgrade $1 failed: $(tail -3 <<<"$out"). Run: helm -n $2 status $1"
   ok "helm release $1: revision $(helm -n "$2" history "$1" --max 1 -o json 2>/dev/null | jq -r '.[0].revision')"
 }
 
@@ -178,7 +178,7 @@ main_up() {
       local stale
       stale="$ROOT/.secrets/terraform.stale-$(date -u +%Y%m%dT%H%M%SZ)"
       mv "$ROOT/.secrets/terraform" "$stale"
-      warn "Terraform state of the previous Vault moved to .secrets/${stale##*/} — steps 5+ start clean"
+      warn "Terraform state of the previous Vault moved to .secrets/${stale##*/}; steps 5+ start clean"
     fi
   fi
   MAIN_ROOT=$(jq -r '.root_token' "$MAIN_INIT")

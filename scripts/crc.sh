@@ -96,8 +96,8 @@ cmd_up() {
     # A post-start step can time out (exit 124) on a slow API server and fail
     # the start while the cluster comes up anyway; refresh_kubeconfig proves it.
     if ! crc start -p "$PULL_SECRET"; then
-      [ "$(crc_state)" = Running ] || die "crc start failed — see ~/.crc/crc.log"
-      warn "crc start reported an error but CRC is running — continuing"
+      [ "$(crc_state)" = Running ] || die "crc start failed; see ~/.crc/crc.log"
+      warn "crc start reported an error but CRC is running; continuing"
     fi
   fi
   refresh_kubeconfig
@@ -109,7 +109,7 @@ cmd_up() {
 wait_operators() {
   log "waiting for the cluster operators to settle (≈ 2–6 min)"
   oc adm wait-for-stable-cluster --minimum-stable-period=1m --timeout=15m >/dev/null ||
-    die "cluster operators not stable after 15 min — oc get clusteroperators"
+    die "cluster operators not stable after 15 min; see oc get clusteroperators"
   ok "cluster operators stable"
 }
 
