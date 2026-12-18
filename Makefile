@@ -53,7 +53,7 @@ vault-roll: ## Rolling restart of the main cluster (standbys first, leader last)
 vault-down: ## Scale both Vaults to 0 — PVCs are never deleted
 	@./scripts/vault.sh down
 
-vault-ui: ## Open the main Vault UI (https://vault.apps-crc.testing)
+vault-ui: ## Open the main Vault UI (https://rd-vault.apps-crc.testing)
 	@./scripts/vault.sh ui
 
 # ── Vault configuration: Terraform baseline (prompt 03) ─────────────────────

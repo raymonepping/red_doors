@@ -97,7 +97,7 @@ themselves seconds after the seal Vault does. See scenarios
 
 - Helm chart 0.34.1, `global.openshift=true`, image digest-pinned.
 - TLS everywhere with the project CA (`vault-tls/ca.pem`); Routes
-  `vault.apps-crc.testing` (active node) and `vault-seal.apps-crc.testing`
+  `rd-vault.apps-crc.testing` (active node) and `rd-vault-seal.apps-crc.testing`
   use passthrough TLS.
 - Readiness probe: HTTPS `sys/health` that treats standbys as ready;
   liveness off (a sealed node must not be killed in a loop).

@@ -22,7 +22,7 @@ terraform {
 
 variable "vault_addr" {
   type    = string
-  default = "https://vault.apps-crc.testing"
+  default = "https://rd-vault.apps-crc.testing"
 }
 
 variable "vault_cacert" {
@@ -53,7 +53,7 @@ provider "vault" {
 locals {
   redirect_uris = [
     "https://doors.apps-crc.testing/auth/callback",                    # Red Doors UI (BFF)
-    "https://vault.apps-crc.testing/ui/vault/auth/oidc/oidc/callback", # Vault UI
+    "https://rd-vault.apps-crc.testing/ui/vault/auth/oidc/oidc/callback", # Vault UI
     "http://localhost:8250/oidc/callback",                             # vault login -method=oidc
   ]
   # external group (= Keycloak/LDAP group name) → policies
@@ -75,7 +75,7 @@ resource "vault_jwt_auth_backend" "oidc" {
   path                  = "oidc"
   type                  = "oidc"
   description           = "People — Keycloak realm red-doors (LDAP-federated)"
-  oidc_discovery_url    = "https://keycloak.apps-crc.testing/realms/red-doors"
+  oidc_discovery_url    = "https://rd-keycloak.apps-crc.testing/realms/red-doors"
   oidc_discovery_ca_pem = file(var.ingress_ca_file)
   oidc_client_id        = "vault"
   oidc_client_secret    = var.oidc_client_secret

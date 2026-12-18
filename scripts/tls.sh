@@ -84,11 +84,11 @@ ensure_ca
 # Main cluster: release `vault` in rd-vault → services vault, vault-active,
 # vault-standby, headless vault-internal (pods vault-N.vault-internal).
 issue vault "vault.rd-vault.svc" \
-  "DNS:vault,DNS:vault.rd-vault,DNS:vault.rd-vault.svc,DNS:vault.rd-vault.svc.cluster.local,DNS:vault-active,DNS:vault-active.rd-vault.svc,DNS:vault-active.rd-vault.svc.cluster.local,DNS:vault-standby.rd-vault.svc,DNS:vault-internal,DNS:*.vault-internal,DNS:*.vault-internal.rd-vault.svc,DNS:*.vault-internal.rd-vault.svc.cluster.local,DNS:vault.apps-crc.testing,DNS:localhost,IP:127.0.0.1"
+  "DNS:vault,DNS:vault.rd-vault,DNS:vault.rd-vault.svc,DNS:vault.rd-vault.svc.cluster.local,DNS:vault-active,DNS:vault-active.rd-vault.svc,DNS:vault-active.rd-vault.svc.cluster.local,DNS:vault-standby.rd-vault.svc,DNS:vault-internal,DNS:*.vault-internal,DNS:*.vault-internal.rd-vault.svc,DNS:*.vault-internal.rd-vault.svc.cluster.local,DNS:rd-vault.apps-crc.testing,DNS:localhost,IP:127.0.0.1"
 
 # Seal Vault: release `vault-seal` in rd-vault-seal.
 issue vault-seal "vault-seal.rd-vault-seal.svc" \
-  "DNS:vault-seal,DNS:vault-seal.rd-vault-seal,DNS:vault-seal.rd-vault-seal.svc,DNS:vault-seal.rd-vault-seal.svc.cluster.local,DNS:vault-seal-internal,DNS:*.vault-seal-internal,DNS:*.vault-seal-internal.rd-vault-seal.svc,DNS:*.vault-seal-internal.rd-vault-seal.svc.cluster.local,DNS:vault-seal.apps-crc.testing,DNS:localhost,IP:127.0.0.1"
+  "DNS:vault-seal,DNS:vault-seal.rd-vault-seal,DNS:vault-seal.rd-vault-seal.svc,DNS:vault-seal.rd-vault-seal.svc.cluster.local,DNS:vault-seal-internal,DNS:*.vault-seal-internal,DNS:*.vault-seal-internal.rd-vault-seal.svc,DNS:*.vault-seal-internal.rd-vault-seal.svc.cluster.local,DNS:rd-vault-seal.apps-crc.testing,DNS:localhost,IP:127.0.0.1"
 
 apply_secret rd-vault vault-tls vault
 apply_secret rd-vault-seal vault-seal-tls vault-seal

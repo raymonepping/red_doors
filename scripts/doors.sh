@@ -13,7 +13,7 @@ set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
 NS=rd-doors
-export VAULT_ADDR=https://vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem" VAULT_NAMESPACE=red-doors
+export VAULT_ADDR=https://rd-vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem" VAULT_NAMESPACE=red-doors
 admin() { VAULT_TOKEN=$(cat "$ROOT/.secrets/vault/admin-token") vault "$@"; }
 
 source_hash() { (cd "$ROOT/openers" && cat package.json package-lock.json Dockerfile src/*.js) | shasum -a 256 | cut -c1-16; }

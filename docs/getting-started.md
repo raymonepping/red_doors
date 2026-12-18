@@ -116,8 +116,8 @@ Restart the browser afterwards.
 - `make down` at the end of the day — it keeps every PVC and `.secrets/`.
 - Something odd? [Troubleshooting](troubleshooting.md).
 
-Other URLs: Vault UI <https://vault.apps-crc.testing> (token:
+Other URLs: Vault UI <https://rd-vault.apps-crc.testing> (token:
 `.secrets/vault/admin-token`, namespace `red-doors`; its certificate comes
 from the project CA, which `make trust` also trusts), Keycloak
-<https://keycloak.apps-crc.testing>, OpenShift console via
+<https://rd-keycloak.apps-crc.testing>, OpenShift console via
 `make crc-console`.

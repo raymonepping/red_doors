@@ -174,7 +174,7 @@ reconcile_keycloak() {
   local client_cfg=(
     -s clientId=vault -s 'name=HashiCorp Vault (Red Doors)' -s enabled=true -s publicClient=false -s "secret=$secret"
     -s standardFlowEnabled=true -s directAccessGrantsEnabled=false -s implicitFlowEnabled=false
-    -s 'redirectUris=["https://doors.apps-crc.testing/auth/callback","https://vault.apps-crc.testing/ui/vault/auth/oidc/oidc/callback","http://localhost:8250/oidc/callback"]'
+    -s 'redirectUris=["https://doors.apps-crc.testing/auth/callback","https://rd-vault.apps-crc.testing/ui/vault/auth/oidc/oidc/callback","http://localhost:8250/oidc/callback"]'
   )
   client_id=$(kc get clients -r red-doors -q clientId=vault --fields id --format csv --noquotes | head -1)
   if [ -z "$client_id" ]; then
@@ -212,7 +212,7 @@ cmd_up() {
   ok "openldap ready"
   seed_ldap
   oc -n "$NS" rollout status deploy/keycloak --timeout=600s >/dev/null
-  ok "keycloak ready (https://keycloak.apps-crc.testing)"
+  ok "keycloak ready (https://rd-keycloak.apps-crc.testing)"
   reconcile_keycloak
   vault_oidc
 }

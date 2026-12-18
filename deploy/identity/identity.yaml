@@ -92,7 +92,7 @@ spec:
           # Production mode on an embedded file DB (dev-file) on a PVC: one
           # replica, demo-grade; TLS ends at the Route (edge), so HTTP inside.
           args: ["start", "--db=dev-file", "--http-enabled=true", "--proxy-headers=xforwarded",
-                 "--hostname=https://keycloak.apps-crc.testing", "--health-enabled=true"]
+                 "--hostname=https://rd-keycloak.apps-crc.testing", "--health-enabled=true"]
           env:
             - name: KC_BOOTSTRAP_ADMIN_USERNAME
               value: admin
@@ -120,7 +120,7 @@ apiVersion: route.openshift.io/v1
 kind: Route
 metadata: { name: keycloak, namespace: rd-identity, labels: { app.kubernetes.io/part-of: red-doors } }
 spec:
-  host: keycloak.apps-crc.testing
+  host: rd-keycloak.apps-crc.testing
   to: { kind: Service, name: keycloak }
   port: { targetPort: http }
   tls: { termination: edge, insecureEdgeTerminationPolicy: Redirect }

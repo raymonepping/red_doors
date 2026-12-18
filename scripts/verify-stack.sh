@@ -13,7 +13,7 @@ pass() { ok "$1"; P=$((P + 1)); }
 bad() { fail "$1"; F=$((F + 1)); }
 soft() { warn "$1"; W=$((W + 1)); }
 section() { printf '\n\033[1m▸ %s\033[0m\n' "$1"; }
-export VAULT_ADDR=https://vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem"
+export VAULT_ADDR=https://rd-vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem"
 ADMIN=$(cat "$ROOT/.secrets/vault/admin-token" 2>/dev/null || true)
 
 section "OpenShift Local"
@@ -25,11 +25,11 @@ unav=$(awk '$3!="True"' <<<"$co" | wc -l | tr -d ' ')
 [ "$deg" = 0 ] && [ "$unav" = 0 ] && pass "cluster operators: all available, none degraded" || bad "cluster operators: $unav unavailable, $deg degraded"
 
 section "Vault — seal chain"
-seal=$(curl -fsS --cacert "$VAULT_CACERT" https://vault-seal.apps-crc.testing/v1/sys/seal-status 2>/dev/null || echo '{}')
+seal=$(curl -fsS --cacert "$VAULT_CACERT" https://rd-vault-seal.apps-crc.testing/v1/sys/seal-status 2>/dev/null || echo '{}')
 [ "$(jq -r .sealed <<<"$seal")" = false ] && pass "seal Vault unsealed" || bad "seal Vault sealed or unreachable — make vault-unseal"
 if [ -s "$ROOT/.secrets/vault/seal-init.json" ]; then
   stok=$(oc -n rd-vault get secret vault-seal-token -o jsonpath='{.data.token}' | base64 -d)
-  sttl=$(VAULT_ADDR=https://vault-seal.apps-crc.testing VAULT_TOKEN=$(jq -r .root_token "$ROOT/.secrets/vault/seal-init.json") vault token lookup -format=json "$stok" 2>/dev/null | jq -r '.data.ttl // 0')
+  sttl=$(VAULT_ADDR=https://rd-vault-seal.apps-crc.testing VAULT_TOKEN=$(jq -r .root_token "$ROOT/.secrets/vault/seal-init.json") vault token lookup -format=json "$stok" 2>/dev/null | jq -r '.data.ttl // 0')
   [ "${sttl:-0}" -ge 3600 ] && pass "seal token TTL $((sttl / 3600))h (periodic, renewing)" || bad "seal token TTL ${sttl:-0}s — make vault-up re-issues it"
 fi
 

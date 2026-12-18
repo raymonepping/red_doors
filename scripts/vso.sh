@@ -10,7 +10,13 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
 cmd_up() {
   require_kubeconfig
-  oc apply -f "$ROOT/deploy/base/vso-subscription.yaml" >/dev/null
+  # VSO is cluster-wide: on a cluster where Shift Gear (or anyone) already
+  # subscribed, use that operator; applying ours would overwrite its settings.
+  if oc -n openshift-operators get subscription vault-secrets-operator >/dev/null 2>&1; then
+    ok "Vault Secrets Operator: using the existing Subscription (part-of=$(oc -n openshift-operators get subscription vault-secrets-operator -o jsonpath='{.metadata.labels.app\.kubernetes\.io/part-of}'))"
+  else
+    oc apply -f "$ROOT/deploy/base/vso-subscription.yaml" >/dev/null
+  fi
   local csv="" phase=""
   for _ in $(seq 1 90); do
     csv=$(oc -n openshift-operators get subscription vault-secrets-operator -o jsonpath='{.status.installedCSV}' 2>/dev/null || true)
@@ -34,7 +40,7 @@ cmd_up() {
 }
 
 cmd_rotate() {
-  export VAULT_ADDR=https://vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem" VAULT_NAMESPACE=red-doors
+  export VAULT_ADDR=https://rd-vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem" VAULT_NAMESPACE=red-doors
   VAULT_TOKEN=$(cat "$ROOT/.secrets/vault/admin-token")
   export VAULT_TOKEN
   vault kv patch -mount=doors 7-customer-db-password \

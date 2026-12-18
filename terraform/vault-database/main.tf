@@ -21,7 +21,7 @@ terraform {
 
 variable "vault_addr" {
   type    = string
-  default = "https://vault.apps-crc.testing"
+  default = "https://rd-vault.apps-crc.testing"
 }
 
 variable "vault_cacert" {

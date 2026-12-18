@@ -11,7 +11,7 @@ set -euo pipefail
 # shellcheck source=scripts/lib.sh
 source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
-export VAULT_ADDR=https://vault.apps-crc.testing
+export VAULT_ADDR=https://rd-vault.apps-crc.testing
 export VAULT_CACERT="$ROOT/vault-tls/ca.pem"
 export VAULT_NAMESPACE=red-doors
 [ -s "$ROOT/.secrets/vault/admin-token" ] || die "no admin token — run: make tf-bootstrap"

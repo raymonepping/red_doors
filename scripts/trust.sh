@@ -47,7 +47,7 @@ case "${1:-trust}" in
       sudo security add-trusted-cert -d -r trustRoot -k "$KEYCHAIN" "$c"
       ok "trusted: $(subject "$c")"
     done < <(collect)
-    ok "restart the browser; https://doors.apps-crc.testing and https://vault.apps-crc.testing load without warnings"
+    ok "restart the browser; https://doors.apps-crc.testing and https://rd-vault.apps-crc.testing load without warnings"
     ;;
   untrust)
     while read -r c; do

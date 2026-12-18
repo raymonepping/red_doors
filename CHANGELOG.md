@@ -7,8 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Hosts carry the lab prefix: `rd-vault.apps-crc.testing`,
+  `rd-vault-seal.apps-crc.testing` and `rd-keycloak.apps-crc.testing`
+  (`doors.apps-crc.testing` stays). Shift Gear's Routes use the unprefixed
+  names on the same cluster, and OpenShift admits only the oldest Route per
+  host. Certificates, the Keycloak hostname and issuer, the OIDC redirect URIs
+  and every script follow; rebuild once with `make reset` and `make up`.
+
 ### Fixed
 
+- Shared cluster with Shift Gear: `make up` uses an existing `vault-secrets-operator`
+  Subscription instead of applying its own over it, and `make reset` removes the
+  operator only when it is red_doors' and no VaultConnection or VaultAuth exists
+  outside `rd-*` (Shift Gear owns it when both run; its D19).
 - `make up` on a recreated cluster (new CRC VM, same `.secrets/`): a fresh main
   Vault now moves the previous Terraform state aside, so the door-5 PKI chain
   is issued again instead of staying "created" in stale state.

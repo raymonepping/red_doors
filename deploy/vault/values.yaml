@@ -83,8 +83,8 @@ server:
 
   route:
     enabled: true
-    activeService: true # vault.apps-crc.testing → vault-active (the leader)
-    host: vault.apps-crc.testing
+    activeService: true # rd-vault.apps-crc.testing → vault-active (the leader)
+    host: rd-vault.apps-crc.testing
     tls:
       termination: passthrough # Vault's own cert, validated with vault-tls/ca.pem
 

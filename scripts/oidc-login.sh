@@ -13,7 +13,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 
 user=${1:?usage: oidc-login.sh <user>}
 pw=$(jq -er --arg u "$user" '.[$u]' "$ROOT/.secrets/identity/users.json") || die "unknown demo user: $user"
-VAULT=https://vault.apps-crc.testing
+VAULT=https://rd-vault.apps-crc.testing
 REDIRECT=http://localhost:8250/oidc/callback
 NONCE=$(openssl rand -hex 12)
 jar=$(mktemp)

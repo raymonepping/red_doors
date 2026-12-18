@@ -14,7 +14,7 @@ mkdir -p "$SEC"
 chmod 700 "$SEC"
 umask 077
 
-export VAULT_ADDR=https://vault.apps-crc.testing
+export VAULT_ADDR=https://rd-vault.apps-crc.testing
 export VAULT_CACERT="$ROOT/vault-tls/ca.pem"
 export VAULT_NAMESPACE=red-doors
 

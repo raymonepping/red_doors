@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # scripts/tf.sh <module> [extra terraform apply args…]
 #
-# Applies terraform/<module> against https://vault.apps-crc.testing with the
+# Applies terraform/<module> against https://rd-vault.apps-crc.testing with the
 # project CA. Token: VAULT_TOKEN if the caller set one (only vault-admin.sh
 # does, for bootstrap with root), otherwise .secrets/vault/admin-token.
 set -euo pipefail

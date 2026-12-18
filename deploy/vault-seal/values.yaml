@@ -53,7 +53,7 @@ server:
   route:
     enabled: true
     activeService: false # standalone: route to the `vault-seal` service
-    host: vault-seal.apps-crc.testing
+    host: rd-vault-seal.apps-crc.testing
     tls:
       termination: passthrough
 

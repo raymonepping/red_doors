@@ -81,7 +81,7 @@ expect "cluster: VSO door-7 sync status" '.vso_door_7.path=="doors/7-customer-db
 expect "audit feed has door-tagged entries" '[.entries[] | select(.door != null)] | length > 0' "$(call GET '/api/v1/audit?limit=100')"
 
 echo "── rd-api cannot read anything behind a door"
-export VAULT_ADDR=https://vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem" VAULT_NAMESPACE=red-doors
+export VAULT_ADDR=https://rd-vault.apps-crc.testing VAULT_CACERT="$ROOT/vault-tls/ca.pem" VAULT_NAMESPACE=red-doors
 t=$(VAULT_TOKEN=$(cat "$ROOT/.secrets/vault/admin-token") vault token create -policy=rd-api -ttl=2m -orphan -field=token)
 caps=$(for p in doors/data/1-production-deploy-key doors/data/3-partner-api-key doors/data/5-treasury-wire-room doors/data/8-launch-codes database/creds/payroll-reader transit/decrypt/merger-docs pki-int/issue/treasury-client; do printf '%s=%s ' "$p" "$(VAULT_TOKEN=$t vault token capabilities "$p")"; done)
 VAULT_TOKEN=$t vault token revoke -self >/dev/null
